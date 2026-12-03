@@ -1,0 +1,30 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "agy-auto-video",
+  "displayName": "Auto Video · 一句话短视频工坊",
+  "version": "1.0.0",
+  "description": "One-prompt Chinese/bilingual short video generator for Google Antigravity: agent-authored script & storyboard, free Edge-TTS voiceover with synced timing, Pexels/Pixabay/local stock footage, ASS dynamic subtitles, BGM ducking, and FFmpeg (NVENC/CPU) rendering.",
+  "logo": "assets/logo.svg",
+  "author": {
+    "name": "lilifafa754",
+    "url": "https://github.com/lilifafa754-dotcom"
+  },
+  "homepage": "https://github.com/lilifafa754-dotcom/agy-auto-video",
+  "repository": "https://github.com/lilifafa754-dotcom/agy-auto-video",
+  "license": "MIT",
+  "keywords": [
+    "video",
+    "short-video",
+    "auto-video",
+    "edge-tts",
+    "ffmpeg",
+    "pexels",
+    "subtitles",
+    "chinese"
+  ],
+  "suggestedPrompts": [
+    "帮我用 auto-video 做一个 45 秒竖屏中文科普短视频：为什么睡眠不足会影响记忆力",
+    "先帮我检查 agy-auto-video 的本机运行环境，看看还缺哪些依赖或配置",
+    "用我本地素材目录里的视频片段，结合一句话主题生成一条带中文字幕和配乐的 16:9 横屏视频"
+  ]
+}

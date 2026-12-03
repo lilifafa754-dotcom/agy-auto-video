@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="agy-auto-video">
+  <defs>
+    <linearGradient id="bg" x1="16" y1="14" x2="112" y2="114" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1E1B4B"/>
+      <stop offset="55%" stop-color="#312E81"/>
+      <stop offset="100%" stop-color="#0F766E"/>
+    </linearGradient>
+    <linearGradient id="play" x1="46" y1="40" x2="92" y2="88" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FDE047"/>
+      <stop offset="100%" stop-color="#38BDF8"/>
+    </linearGradient>
+  </defs>
+  <rect x="12" y="12" width="104" height="104" rx="26" fill="url(#bg)" stroke="#67E8F9" stroke-opacity="0.35" stroke-width="3"/>
+  <rect x="24" y="24" width="10" height="8" rx="2.5" fill="#E0F2FE" fill-opacity="0.5"/>
+  <rect x="24" y="40" width="10" height="8" rx="2.5" fill="#E0F2FE" fill-opacity="0.5"/>
+  <rect x="24" y="80" width="10" height="8" rx="2.5" fill="#E0F2FE" fill-opacity="0.5"/>
+  <rect x="24" y="96" width="10" height="8" rx="2.5" fill="#E0F2FE" fill-opacity="0.5"/>
+  <path d="M51 41.5C51 38.2 54.6 36.2 57.4 37.9L92.2 59.4C94.8 61 94.8 65 92.2 66.6L57.4 88.1C54.6 89.8 51 87.8 51 84.5V41.5Z" fill="url(#play)"/>
+  <path d="M96 24L98.6 30.4L105 33L98.6 35.6L96 42L93.4 35.6L87 33L93.4 30.4L96 24Z" fill="#FEF08A"/>
+  <rect x="48" y="96" width="44" height="6" rx="3" fill="#FFFFFF" fill-opacity="0.9"/>
+</svg>

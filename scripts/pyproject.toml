@@ -1,0 +1,9 @@
+[project]
+name = "agy-auto-video-scripts"
+version = "1.0.0"
+description = "Lightweight rendering scripts for the agy-auto-video Antigravity plugin."
+requires-python = ">=3.10"
+dependencies = [
+  "edge-tts>=7.0.0",
+  "httpx>=0.27.0",
+]
