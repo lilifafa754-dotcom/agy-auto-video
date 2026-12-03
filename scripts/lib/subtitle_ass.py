@@ -78,7 +78,26 @@ def wrap_subtitle_lines(text: str, max_units: float = 13.5) -> str:
         if left and right:
             return f"{left}\n{right}"
 
-    # Fallback greedy wrap respecting trailing punctuation
+    # Fallback balanced 2-line split near the visual midpoint (avoids 1-2 char orphan widows)
+    if total_w <= max_units * 2.0:
+        acc = 0.0
+        split_idx = 0
+        best_mid_dist = 1e9
+        for idx, ch in enumerate(clean[:-1]):
+            acc += _visual_width(ch)
+            if clean[idx + 1] in _TRAILING_PUNCT:
+                continue
+            dist = abs(acc - target)
+            if dist < best_mid_dist:
+                best_mid_dist = dist
+                split_idx = idx + 1
+        if split_idx > 0:
+            left = clean[:split_idx].strip()
+            right = clean[split_idx:].strip()
+            if left and right:
+                return f"{left}\n{right}"
+
+    # Greedy wrap for very long 3-line fallback
     lines: List[str] = []
     cur = ""
     cur_w = 0.0

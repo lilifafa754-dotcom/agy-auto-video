@@ -4,8 +4,10 @@ from __future__ import annotations
 
 import asyncio
 import json
+import os
 import re
 import subprocess
+import urllib.request
 from dataclasses import dataclass
 from pathlib import Path
 from typing import List, Optional, Tuple
@@ -147,28 +149,46 @@ def group_boundary_events(
     return cues
 
 
-async def _synthesize_async(
+def _detect_http_proxy() -> Optional[str]:
+    """Read HTTP(S) proxy from env vars or Windows/macOS system proxy settings for edge-tts."""
+    candidates: List[str] = []
+    for key in ("HTTPS_PROXY", "https_proxy", "HTTP_PROXY", "http_proxy", "ALL_PROXY", "all_proxy"):
+        val = os.environ.get(key, "").strip()
+        if val:
+            candidates.append(val)
+    try:
+        sys_proxies = urllib.request.getproxies()
+        for key in ("https", "http", "all"):
+            val = str(sys_proxies.get(key) or "").strip()
+            if val:
+                candidates.append(val)
+    except Exception:
+        pass
+
+    for raw in candidates:
+        if raw.lower().startswith(("http://", "https://")):
+            return raw
+        if "://" not in raw and ":" in raw:
+            return f"http://{raw}"
+    return None
+
+
+async def _stream_once(
+    edge_tts_mod,
     text: str,
     audio_path: Path,
     voice: str,
     rate: str,
     pitch: str,
-    max_cue_chars: int,
-    display_text: Optional[str] = None,
-) -> SceneAudio:
-    try:
-        import edge_tts  # type: ignore
-    except ImportError as exc:
-        raise RuntimeError(
-            "Missing dependency 'edge-tts'. Run scripts/setup.ps1 to initialize ~/.agy-auto-video/.venv."
-        ) from exc
-
-    audio_path.parent.mkdir(parents=True, exist_ok=True)
+    proxy: Optional[str],
+) -> Tuple[List[Tuple[float, float, str]], List[Tuple[float, float, str]]]:
     kwargs = {"rate": rate, "pitch": pitch}
+    if proxy:
+        kwargs["proxy"] = proxy
     try:
-        communicate = edge_tts.Communicate(text, voice, boundary="WordBoundary", **kwargs)
+        communicate = edge_tts_mod.Communicate(text, voice, boundary="WordBoundary", **kwargs)
     except TypeError:
-        communicate = edge_tts.Communicate(text, voice, **kwargs)
+        communicate = edge_tts_mod.Communicate(text, voice, **kwargs)
 
     word_events: List[Tuple[float, float, str]] = []
     sentence_events: List[Tuple[float, float, str]] = []
@@ -188,6 +208,54 @@ async def _synthesize_async(
                         word_events.append(entry)
                     else:
                         sentence_events.append(entry)
+
+    return word_events, sentence_events
+
+
+async def _synthesize_async(
+    text: str,
+    audio_path: Path,
+    voice: str,
+    rate: str,
+    pitch: str,
+    max_cue_chars: int,
+    display_text: Optional[str] = None,
+) -> SceneAudio:
+    try:
+        import edge_tts  # type: ignore
+    except ImportError as exc:
+        raise RuntimeError(
+            "Missing dependency 'edge-tts'. Run scripts/setup.ps1 to initialize ~/.agy-auto-video/.venv."
+        ) from exc
+
+    audio_path.parent.mkdir(parents=True, exist_ok=True)
+    detected_proxy = _detect_http_proxy()
+    attempts: List[Optional[str]] = [detected_proxy, detected_proxy, None] if detected_proxy else [None, None]
+
+    last_err: Optional[Exception] = None
+    word_events: List[Tuple[float, float, str]] = []
+    sentence_events: List[Tuple[float, float, str]] = []
+    for idx, proxy_url in enumerate(attempts):
+        try:
+            word_events, sentence_events = await _stream_once(
+                edge_tts_mod=edge_tts,
+                text=text,
+                audio_path=audio_path,
+                voice=voice,
+                rate=rate,
+                pitch=pitch,
+                proxy=proxy_url,
+            )
+            if audio_path.exists() and audio_path.stat().st_size > 100:
+                last_err = None
+                break
+        except Exception as exc:
+            last_err = exc
+            if idx < len(attempts) - 1:
+                await asyncio.sleep(0.5)
+
+    if last_err is not None:
+        raise last_err
 
     duration = probe_audio_duration(audio_path)
 

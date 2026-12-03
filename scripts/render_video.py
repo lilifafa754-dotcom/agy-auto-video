@@ -108,7 +108,7 @@ def render_from_storyboard(args: argparse.Namespace) -> Dict[str, Any]:
         }
 
     use_nvenc = (not args.no_nvenc) and cfg.prefer_nvenc and detect_nvenc_support()
-    max_cue_chars = 14 if want_portrait else 22
+    max_cue_chars = 12 if want_portrait else 20
 
     work_dir = Path(tempfile.mkdtemp(prefix="agy_auto_video_"))
     resolver = MediaResolver(
