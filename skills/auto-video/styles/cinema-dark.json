@@ -1,0 +1,39 @@
+{
+  "projects_dir": "~/Videos/agy-auto-video",
+  "background": "#050711",
+  "caption_y": {"16:9": 960, "9:16": 1480, "1:1": 960},
+  "caption": {
+    "font": "../fonts/InterVariable.woff2",
+    "weight": 600,
+    "size": 44,
+    "color": "#F8FAFC",
+    "box": "#050711D9",
+    "border": "#FFFFFF26",
+    "radius": 14,
+    "pad": [28, 14],
+    "uppercase": false,
+    "max_words": 6,
+    "max_chars": 38,
+    "emphasis": "#FFD84D"
+  },
+  "theme": {
+    "background": "#050711",
+    "surface": "#0E1324",
+    "surface_2": "#161E35",
+    "border": "#FFFFFF22",
+    "text": "#F8FAFC",
+    "muted": "#94A3B8",
+    "accent": "#FFD84D",
+    "accent_2": "#38BDF8",
+    "good": "#10B981",
+    "warn": "#F59E0B",
+    "danger": "#EF4444",
+    "title_font": "../fonts/InterVariable.woff2",
+    "body_font": "../fonts/InterVariable.woff2",
+    "number_font": "../fonts/InterVariable.woff2",
+    "title_weight": 800,
+    "body_weight": 500,
+    "number_weight": 700
+  },
+  "sound_effects": "subtle"
+}

@@ -1,0 +1,43 @@
+{
+  "projects_dir": "~/Videos/agy-auto-video",
+  "background": "#EAE4D3",
+  "hide_bg_orb": true,
+  "caption_y": {"16:9": 975, "9:16": 1520, "1:1": 965},
+  "caption": {
+    "font": "@cjk-serif",
+    "weight": 600,
+    "size": 40,
+    "color": "#1B1916",
+    "box": "#00000000",
+    "border": "#00000000",
+    "radius": 0,
+    "pad": [0, 0],
+    "shadow": "0 1px 12px rgba(234,228,211,0.95)",
+    "letter_spacing": "0.10em",
+    "vignette": false,
+    "uppercase": false,
+    "max_words": 6,
+    "max_chars": 38,
+    "emphasis": "#C83E32"
+  },
+  "theme": {
+    "background": "#EAE4D3",
+    "surface": "#F3EEE2",
+    "surface_2": "#E3DCCB",
+    "border": "#1B191622",
+    "text": "#1B1916",
+    "muted": "#5C574D",
+    "accent": "#C83E32",
+    "accent_2": "#8C2D23",
+    "good": "#2E7D5B",
+    "warn": "#B87A1E",
+    "danger": "#C83E32",
+    "title_font": "@cjk-serif",
+    "body_font": "@cjk-kai",
+    "number_font": "../fonts/InterVariable.woff2",
+    "title_weight": 700,
+    "body_weight": 500,
+    "number_weight": 700
+  },
+  "sound_effects": "subtle"
+}

@@ -1,118 +1,71 @@
-# Auto Video · 一句话短视频工坊 (`agy-auto-video`)
+# Auto Video · 代码动效、3D 大片与多美学 MV 工坊 (`agy-auto-video v2.3`)
 
 [English](README.md) | **简体中文**
 
-面向 **Google Antigravity** 的轻量、开源（MIT）一句话自动出片插件：输入一句主题或创意，由 Antigravity 自动完成编剧分镜、免费中文神经语音配音（Edge-TTS）、免费高清实拍素材检索（Pexels / Pixabay 或本地素材目录兜底）、同步 ASS 动态中文字幕与 BGM 自动人声闪避混音，并通过 FFmpeg（自动启用 NVIDIA NVENC 硬件加速）输出 1080p 成片 MP4。
+面向 **Google Antigravity** 的开源（MIT）电影级代码驱动视频与 MV 创作插件，深度融合 **HyperFrames + HTML/SVG/GSAP + 东方宣纸水墨与瑞士排版网格 + Three.js GLSL 光线步进与 3D 物理排版 + LRC/SRT 歌词节拍驱动 + 无框电影字幕 + 免费中文 Edge-TTS + 10 项视觉 QA + 浏览器逐帧审片 + 原生 `/swarm` 多章节协作**，全面适配 **Windows + 中文环境 + AGY Market**。
 
 ---
 
-## 核心特性
+## 核心特性（v2.3 Cinema-4D 电影质感与反初学者导演流升级）
 
-- **零外部 LLM 费用**：剧本、分镜拆解与英文素材检索词直接由 Antigravity 生成，无需再配置额外的第三方大模型 API Key。
-- **免费中文配音 + 精准字幕同步**：内置微软 `edge-tts`（免 API Key，支持晓晓、云希、云健等自然中文音色），直接提取时间戳生成高颜值 ASS 动态中文字幕（自动按中文标点折行、防出界、支持 3 套视觉预设），无需重型 Whisper / PyTorch 或 ImageMagick。
-- **双模式画面素材**：
-  - **在线免费高清素材**：支持免费申请的 **Pexels API Key**（主通道）与 **Pixabay API Key**（备选通道），自动按横竖屏筛选 1080p 实拍片段并本地去重缓存。
-  - **纯本地素材目录兜底**：支持传入任意本地视频/图片文件夹（支持图片 Ken Burns 缓动缩放），**不配任何 API Key 也能离线出片**。
-- **BGM 自动人声闪避（Audio Ducking）**：将免版权 `.mp3`/`.wav` 配乐放入 `~/.agy-auto-video/bgm/`，合成时自动循环铺底并在旁白发声时压低背景音乐音量。
-- **纯声明式插件 + 数据完全解耦**：
-  - 仅含 `skills/` 与按需执行的 `scripts/`，无常驻 `rules/*.md`、无 `hooks.json`、无后台常驻 MCP 进程；在 **AGY Market** 预检中为 **`🟢 纯声明式技能`**，平时零 Token 常驻消耗。
-  - 你的 API Key、Python 虚拟环境、BGM 曲库和素材缓存全部保存在独立的 `~/.agy-auto-video/` 目录，在 AGY Market 中随时**开关、更新或卸载重装插件都不会丢失任何配置**。
+1. **四大电影级视觉引擎（支持单引擎大片 & 多美学融合 MV）**：
+   - **`motion`（2D 动效与瑞士平面排版）**：全画幅动态矢量、1px 瑞士建筑网格、竖排汉字、拼音注音与博物馆边注（`stage.js` + `stage.css`）。
+   - **`illustrated`（绘本水粉 & 东方宣纸水墨）**：欧美水粉/粉彩与 10fps 线稿抖动，外加暖调纤维宣纸（`xuanPaper`）、飞白枯笔墨迹（`inkStroke`）与做旧朱砂印章（`drawSeal`）。
+   - **`3d`（Three.js + GLSL + `studio3d_kit.js` 13 套电影级 3D 构造器）**：自动适配暖金/冷蓝博物馆 PMREM 环境光，内置 **真倒角 3D 立体汉字挤出（`makeExtrudedGlyph`，含帝国鎏金 / 黑曜玉 / 3D FBM 熔岩火焰着色器）**、**实时镜面反光水波地板（`makeReflectorFloor`）**、**体积大气微光穹顶（`makeAtmosphere`）**、**3D 景深光学散景粒子/上升火星（`makeBokehParticles`）**、**体积发光管线（`makeGlowTube`）**、立体发光古筝弦、Catmull-Rom / `whip` / `overshoot` 一镜到底空间站（`createStationRig`）、光笔十字星芒与 **无状态快门动态模糊（`shutter`）**。
+   - **`hybrid`（多美学混合与逐幕多档转场）**：单部影片内自由混搭宣纸亮场反色、部首分色矢量汉字、瑞士网格与连续 3D 空间站章节，支持逐幕指定 `[cut]` / `[flash]` / `[whip]` / `[light]` 极性翻转与电影叠化。
+2. **洁净画布 · Ruby 顶部注音卡拉 OK 字幕 · 叙事里程表 HUD**：
+   - 零虚拟主播形象，零 `Explainer` / `Motion` / `3D` / `SCENE` 角标水印。
+   - 新增 **`obsidian-gold`** 预设（漆黑 `#040406` + 象牙白 + 帝国金 + 朱砂红），纯 CSS Flex `{字|zì}` 顶部注音卡拉 OK 字幕（`hyperframes check` 零警告）、切亮场自动反色为墨黑，以及 **`Odometer:` 叙事里程表 HUD** 无缝刻入终幕 3D 纪念碑基座。
+   - 支持 `-WithCjkFonts -WithHanziData` 离线缓存 SIL OFL **思源宋体 / 霞鹜文楷** 与 **Make Me a Hanzi** 汉字笔画/部首/拼音库，并内置 **生僻字 IDS 矢量复体合成**（自动合成 `燚`/`龘`/`骉`/`犇` 等稀有复体汉字的真笔画轮廓），搭配 `qa.py` 全分辨率 **1080p 每幕英雄静帧（`work/qa/heroes/*.jpg`）** 海报级质检。
+3. **配音驱动 & 多轨鼓点/切点节拍引擎**：
+   - 既支持免费中文 `edge-tts`、本地 `kokoro`、`gemini` TTS，也支持 **`Voice: none` + `Music:` + `Lyrics: .lrc/.srt`**（TTS 自动剥离注音符号，输出保留拼音与单字时间戳）。
+   - `audio_analyze.py` 新增低频重击 `kicks`、高频切点 `transients` 与宏观段落能量 `sectionEnergy`；`sfx.py` 新增 `synth:guofeng` 五声和弦与 `pluck` / `stamp` / `crack` / `flash` 物理音效；`render.py` 新增 `--preview --smart` 与 `--scene`/`--range` 单章快渲。
+4. **`--preview` 快检 → 10 项 `qa.py` → 浏览器逐帧迭代（`v1 → v2 → v3`）**：
+   - 10 项自动化质检适配纯黑明暗艺术镜头（`cinema-film` / `Allow dark frames: on`），搭配浏览器分镜时间线打点批注热刷新。
+5. **原生 `/swarm` 1 导演 + 多制作人协作**：
+   - 既支持单文件三幕模块化（`graphics/acts/act1.js`..`act3.js`），也支持 3–4 分钟大型多美学 MV **多章节独立 HTML 并发制片（`graphics/ch01.html`..`chNN.html`）**。
+6. **100% 适配 AGY Market**：
+   - 纯声明式技能（`🟢 declarative-only`），运行环境、浏览器与可选字体全部隔离在 `~/.agy-auto-video/`。
 
 ---
 
 ## 安装方式（通过 AGY Market 一键安装与开关）
 
-### 方式 1：AGY Market 侧边栏「链接添加」（推荐）
-
-1. 打开 Antigravity 右侧边栏的 **AGY Market** 面板。
-2. 点击顶部 **「链接添加」**（`Add URL`）。
-3. 粘贴本仓库主页链接：
+1. 打开 Antigravity 右侧边栏 **AGY Market** 面板，点击顶部 **「链接添加」**。
+2. 粘贴仓库地址：
    ```text
    https://github.com/lilifafa754-dotcom/agy-auto-video
    ```
-   > 提示：如果仓库设为 **Private（私有）**，需先在 AGY Market 设置中填写你的 GitHub Personal Access Token；设为 **Public（公开）** 则无需 Token 直接拉取。
-4. 确认预检结果显示 `🟢 纯声明式技能` 后点击安装。
-5. 安装后即可在 AGY Market「已安装」页一键检查更新、卸载，或在 Antigravity 原生 Customizations 页面随时热开关（无需重启）。
-
-### 方式 2：CLI 安装
-
-```powershell
-npx --yes github:azwosile/agy-market add https://github.com/lilifafa754-dotcom/agy-auto-video
-```
+3. 确认预检显示 **`🟢 纯声明式技能`** 后安装；此后可在 AGY Market「已安装」页一键检查更新、卸载或随时切换开关。
 
 ---
 
 ## 一次性本机环境准备（Windows）
 
-插件代码本身极轻，首次渲染视频前只需在本地准备两项免费基础工具（**不会改动你现有的系统 Python 3.8**）：
-
-### 1. 安装完整版 FFmpeg 与 `uv`
+需要本机有 **Node.js 22+**、**FFmpeg** 和 **`uv`**（不修改系统旧 Python）：
 
 ```powershell
 winget install Gyan.FFmpeg
 winget install astral-sh.uv
+# 重启终端后执行插件内置初始化脚本（可选缓存思源宋体/霞鹜文楷与 Make Me a Hanzi 汉字笔画/部首库）：
+powershell -ExecutionPolicy Bypass -File "$env:USERPROFILE\.gemini\config\plugins\lilifafa754-dotcom--agy-auto-video\scripts\setup.ps1" -WithCjkFonts -WithHanziData
 ```
 
-安装完成后重启终端（让 `PATH` 生效）。
-
-### 2. 运行插件内置初始化脚本
-
-找到已安装插件目录中的 `scripts/setup.ps1` 并运行（或直接让 Antigravity 帮你执行环境初始化）：
-
-```powershell
-powershell -ExecutionPolicy Bypass -File "$env:USERPROFILE\.gemini\config\plugins\agy-auto-video\scripts\setup.ps1"
-```
-
-脚本会在独立的 `%USERPROFILE%\.agy-auto-video\` 目录下：
-- 自动创建隔离的 Python 3.12 虚拟环境（`.venv`），并仅安装 `edge-tts` 与 `httpx` 两个轻量包；
-- 生成默认配置文件 `%USERPROFILE%\.agy-auto-video\config.json`（已存在则不会覆盖）；
-- 自动运行 `doctor.py` 输出环境自检报告（含 RTX GPU `h264_nvenc` 与中文字体检测）。
-
-### 3. 配置素材与配乐（按需选配）
-
-编辑 `%USERPROFILE%\.agy-auto-video\config.json`：
-
-```json
-{
-  "pexels_api_key": "",
-  "pixabay_api_key": "",
-  "default_voice": "zh-CN-XiaoxiaoNeural",
-  "default_ratio": "9:16",
-  "default_subtitle_style": "modern-gold",
-  "bgm_dir": "",
-  "output_dir": "",
-  "prefer_nvenc": true
-}
-```
-
-- **免费素材 Key（推荐）**：前往 [pexels.com/api](https://www.pexels.com/api/) 免费注册获取 API Key 填入 `pexels_api_key`（也可通过环境变量 `PEXELS_API_KEY` 提供）。
-- **免 Key 本地素材模式**：不填 Key 时，只需在对话中告诉 Antigravity 你的本地素材文件夹路径（对应 `--media-dir`）。
-- **BGM 配乐库**：将任意免版权 `.mp3` / `.wav` 文件放入 `%USERPROFILE%\.agy-auto-video\bgm\`（建议文件名带上情绪关键词，如 `calm_piano.mp3`、`tech_upbeat.mp3`、`cinematic_warm.mp3`，渲染器会自动按情绪匹配）。
+初始化脚本会自动在 `~/.agy-auto-video/.venv` 安装 `numpy`、`edge-tts`、`httpx`，通过 `npx.cmd` 拉取 HyperFrames 无头 Chrome（约 390 MB），并离线缓存 `three.min.js`。
 
 ---
 
 ## 对话示例
 
-安装并启用插件后，直接在 Antigravity 中输入：
-
-- `帮我用 auto-video 做一个 45 秒竖屏中文科普短视频：为什么睡眠不足会影响记忆力`
-- `用 D:\footage 里的素材做一条 16:9 横屏产品介绍视频，风格稳重，用男声配音`
-- `先运行 agy-auto-video 的环境自检，看看 FFmpeg 和 NVENC 是否正常`
-
----
-
-## 数据目录结构（与插件安装目录隔离）
-
-```text
-~/.agy-auto-video/
-├── config.json         # 本地个人配置与免费 API Key（绝不进入插件目录或 Git）
-├── .venv/              # 独立 Python 3.12 运行时（edge-tts + httpx）
-├── bgm/                # 本地免版权 BGM 曲库
-└── cache/media/        # 已下载的 Pexels/Pixabay 高清片段缓存
-```
+- **普通出片**（默认 16:9，开拍前询问选择 Motion / Illustrated / 3D）：
+  `用 auto-video 做一个 45 秒的黑洞形成过程视频`
+- **直接指定 3D 大片**：
+  `用 auto-video 做一个 45 秒 16:9 的 3D 黑洞形成视频，中文配音+中文字幕+宇宙配乐`
+- **开启 `/swarm` 迷你皮克斯工作室**：
+  `/swarm 用 auto-video 组织 @director 和 @act1、@act2、@act3 并行制作一条 60 秒 3D 宇宙演化短片，由导演打磨每一幕直到成片`
 
 ---
 
-## 开源协议
+## 开源协议与致谢
 
-本项目基于 [MIT License](LICENSE) 开源。
+本项目基于 [MIT License](LICENSE) 开源；前端动效/3D 引擎核心架构源自 MIT 开源项目 [petergyang/video-explainer](https://github.com/petergyang/video-explainer)，详见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。

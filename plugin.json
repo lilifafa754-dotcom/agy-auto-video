@@ -1,9 +1,9 @@
 {
   "$schema": "https://antigravity.google/schemas/v1/plugin.json",
   "name": "agy-auto-video",
-  "displayName": "Auto Video · 一句话短视频工坊",
-  "version": "1.0.1",
-  "description": "One-prompt Chinese/bilingual short video generator for Google Antigravity: agent-authored script & storyboard, free Edge-TTS voiceover with synced timing, Pexels/Pixabay/local stock footage, ASS dynamic subtitles, BGM ducking, and FFmpeg (NVENC/CPU) rendering.",
+  "displayName": "Auto Video · 代码动效与 3D 视频工坊",
+  "version": "2.3.0",
+  "description": "Create cinema-grade 1080p videos & kinetic typography MVs in Motion (2D SVG/GSAP), Illustrated (gouache + Xuan ink-wash/seals), 3D (Three.js + GLSL raymarching, beveled 3D extruded Hanzi solids with molten-fire shaders, real planar mirror reflection floors, volumetric atmosphere & optical bokeh dust/embers, glow tubes, stateless shutter motion blur, StationRig one-take camera), or Hybrid multi-chapter mode — with zero-warning CSS Ruby karaoke subtitles, IDS rare-Hanzi synthesis, 1080p per-scene hero QA stills, free Chinese Edge-TTS, browser review, and /swarm studio workflow.",
   "logo": "assets/logo.svg",
   "author": {
     "name": "lilifafa754",
@@ -14,17 +14,17 @@
   "license": "MIT",
   "keywords": [
     "video",
-    "short-video",
-    "auto-video",
+    "hyperframes",
+    "threejs",
+    "motion-graphics",
     "edge-tts",
+    "swarm",
     "ffmpeg",
-    "pexels",
-    "subtitles",
     "chinese"
   ],
   "suggestedPrompts": [
-    "帮我用 auto-video 做一个 45 秒竖屏中文科普短视频：为什么睡眠不足会影响记忆力",
-    "先帮我检查 agy-auto-video 的本机运行环境，看看还缺哪些依赖或配置",
-    "用我本地素材目录里的视频片段，结合一句话主题生成一条带中文字幕和配乐的 16:9 横屏视频"
+    "用 auto-video 做一个 40 秒 16:9 的 3D 黑洞形成大片，云扬纪录片男声配音 + 光线步进黑洞 + 宇宙配乐",
+    "用 auto-video 的 obsidian-gold 预设做一个 36 秒黑金动态文字 3D 一镜到底短片：光笔扫掠书法丝带 + 极坐标网格 + 宣纸反色切镜 + 3D 印章砸击与古筝弦物理振动，顶部 Ruby 注音逐字微下划线字幕",
+    "/swarm 用 auto-video 组织 1 个导演和多位制作人并行分章节制作一支多美学 MV / 科普短片并打磨到 10/10 QA"
   ]
 }
